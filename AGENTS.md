@@ -54,6 +54,8 @@ NukeMathTests/                     Unit tests (Swift Testing), hosted in the app
 NukeMathUITests/                   UI tests (Swift Testing + XCUIAutomation)
 scripts/dev.sh                     Build and test wrapper (see Commands)
 .github/workflows/xcode.yml        CI: runs scripts/dev.sh unit on each push and pull request
+.github/dependabot.yml             Dependabot: daily updates to the actions the workflows use
+.github/workflows/dependabot-*.yml Approve Dependabot pull requests and merge them once CI passes
 ```
 
 The folders are synchronized groups: a `.swift` file created in a folder joins that folder's target automatically.
