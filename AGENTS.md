@@ -53,7 +53,7 @@ NukeMath/                          App target: NukeMathApp.swift (@main), Conten
 NukeMathTests/                     Unit tests (Swift Testing), hosted in the app
 NukeMathUITests/                   UI tests (Swift Testing + XCUIAutomation)
 scripts/dev.sh                     Build and test wrapper (see Commands)
-.github/workflows/xcode.yml        CI: runs scripts/dev.sh test on each push and pull request
+.github/workflows/xcode.yml        CI: runs scripts/dev.sh unit on each push and pull request
 ```
 
 The folders are synchronized groups: a `.swift` file created in a folder joins that folder's target automatically.
