@@ -51,6 +51,25 @@ deployment_target() {
     awk '$1 == "IPHONEOS_DEPLOYMENT_TARGET" { print $3; exit }'
 }
 
+# Boots a simulator, if it isn't running, and waits until it has finished starting up. Left to
+# xcodebuild, the first app launch on a slow machine can time out while the simulator is still starting.
+# Simulators booted here are shut down again when the script exits.
+booted_here=""
+boot() {
+  mkdir -p "$LOG_DIR"
+  if ! xcrun simctl list devices booted --json |
+    jq -e --arg id "$1" '[.devices[][].udid] | index($id)' >/dev/null; then
+    booted_here="$booted_here $1"
+  fi
+  xcrun simctl bootstatus "$1" -b >>"$LOG_DIR/boot.log" 2>&1 ||
+    die "Couldn't boot simulator $1 (full log: $LOG_DIR/boot.log)."
+}
+shutdown_booted() {
+  local id
+  for id in $booted_here; do xcrun simctl shutdown "$id" >/dev/null 2>&1 || true; done
+}
+trap shutdown_booted EXIT
+
 # run <log name> <xcodebuild args...>
 run() {
   local name=$1 log="$LOG_DIR/$1.log" rc=0 warnings
@@ -102,14 +121,19 @@ fi
 case "$cmd" in
   sims) ;;
   build) run build build -destination "id=$latest_id" ;;
-  unit) run unit test -destination "id=$latest_id" -only-testing:NukeMathTests ;;
+  unit)
+    boot "$latest_id"
+    run unit test -destination "id=$latest_id" -only-testing:NukeMathTests
+    ;;
   test)
+    boot "$latest_id"
     run test-newest test -destination "id=$latest_id"
     if [ -z "$min_id" ]; then
       echo "SKIPPED: tests on the minimum supported iOS (no simulator installed for it)"
     elif [ "$min_id" = "$latest_id" ]; then
       echo "OK: test-minimum (same simulator as newest)"
     else
+      boot "$min_id"
       run test-minimum test -destination "id=$min_id"
     fi
     ;;
