@@ -43,17 +43,22 @@ scripts/dev.sh sims    # Show which simulators it picks
 - Simulator names and IDs differ on every Mac, so never hard-code them in code, docs or scripts.
 - UI tests launch the app with `--reset-settings` to start like a fresh install (no saved wattage).
   `NukeMathApp` clears its UserDefaults for that argument in Debug builds only.
+- Keep Automatic Screen Capture off in the shared scheme's Test options (`systemAttachmentLifetime = "keepNever"`).
+  With it on, XCUIAutomation waits on the main thread, for up to 30 s, for each test's screen recording to start
+  and stop. Swift Testing runs the UI test code inside those waits, and on a slow machine such as the CI runner,
+  every query fails once a test runs past 30 s (FB25692723). Each UI test also terminates its app with `defer`.
 
 ## Project structure
 
 ```
 NukeMath.xcodeproj/project.xcproj  Xcode 27 text project file (there is no project.pbxproj)
+NukeMath.xcodeproj/xcshareddata/   Shared NukeMath scheme (tests run with Automatic Screen Capture off)
 NukeMath/                          App target: NukeMathApp.swift (@main), ContentView.swift (main screen), other views,
                                    logic types, StorageKeys.swift, Assets.xcassets
 NukeMathTests/                     Unit tests (Swift Testing), hosted in the app
 NukeMathUITests/                   UI tests (Swift Testing + XCUIAutomation)
 scripts/dev.sh                     Build and test wrapper (see Commands)
-.github/workflows/xcode.yml        CI: runs scripts/dev.sh unit on each push and pull request
+.github/workflows/xcode.yml        CI: runs scripts/dev.sh test on each push and pull request
 .github/dependabot.yml             Dependabot: daily updates to the actions the workflows use
 .github/workflows/dependabot-*.yml Approve Dependabot pull requests and merge them once CI passes
 ```
