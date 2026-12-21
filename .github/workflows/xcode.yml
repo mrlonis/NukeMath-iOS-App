@@ -1,0 +1,32 @@
+name: Build Xcode project
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  build-xcode-project:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      # The xcode-27 image defaults to Xcode 27.1, and project.xcproj needs 27.3 or later.
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+      # Builds the app and both test targets, failing on any compiler warning or error, and runs the
+      # unit tests. The UI tests failed at random on this runner, a different test each run, so they
+      # run only in `scripts/dev.sh test` on a Mac, as AGENTS.md's definition of done requires.
+      - name: Build and run unit tests
+        run: scripts/dev.sh unit
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dev-logs
+          path: build/logs/
