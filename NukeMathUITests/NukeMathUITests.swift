@@ -49,6 +49,30 @@ struct NukeMathUITests {
         #expect(result(in: app).wait(for: \.label, toEqual: "Cook for 3 minutes 35 seconds", timeout: timeout))
     }
 
+    @Test func boxWattageAndTimeSurviveRelaunch() throws {
+        let app = try launchFreshAndSave950Watts()
+        defer { app.terminate() }
+
+        // A fresh install starts at 4:00 and 1100 W, which is 4:38 at 950 W.
+        #expect(result(in: app).wait(for: \.label, toEqual: "Cook for 4 minutes 38 seconds", timeout: timeout))
+
+        // 2:30 at 800 W is 2:06 at 950 W. Every value differs from its default.
+        app.buttons["boxWatts-800"].tap()
+        setBoxTime(in: app, minutes: "2 minutes", seconds: "30 seconds")
+        try #require(result(in: app).wait(for: \.label, toEqual: "Cook for 2 minutes 6 seconds", timeout: timeout))
+
+        // Relaunch without --reset-settings, so the app starts from what it saved.
+        app.terminate()
+        app.launchArguments = []
+        app.launch()
+
+        #expect(result(in: app).wait(for: \.label, toEqual: "Cook for 2 minutes 6 seconds", timeout: timeout))
+        #expect(app.buttons["wattageButton"].label == "Microwave wattage, 950 watts")
+        #expect(app.buttons["boxWatts-800"].isSelected)
+        #expect(app.pickers["boxMinutes"].pickerWheels.firstMatch.value as? String == "2 minutes")
+        #expect(app.pickers["boxSeconds"].pickerWheels.firstMatch.value as? String == "30 seconds")
+    }
+
     @Test func whyConvertOpensFromInfoButtonAndFootnote() throws {
         let app = try launchFreshAndSave950Watts()
         defer { app.terminate() }
