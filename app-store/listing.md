@@ -70,8 +70,8 @@ These leave out words already in the name and subtitle. "Timer" is left out beca
 | Price | Free | |
 | What's New | None | Apple doesn't offer this field for a first version |
 | Marketing URL | Leave blank | Optional |
-| Support URL | `https://mrlonis.github.io/NukeMath-iOS-App/` | Required. Works once GitHub Pages is on |
-| Privacy policy URL | `https://mrlonis.github.io/NukeMath-iOS-App/privacy.html` | Required even though the app collects nothing. Works once GitHub Pages is on |
+| Support URL | `https://mrlonis.github.io/NukeMath-iOS-App/` | Required. Live |
+| Privacy policy URL | `https://mrlonis.github.io/NukeMath-iOS-App/privacy.html` | Required even though the app collects nothing. Live |
 | License agreement | Apple's standard EULA | The default |
 
 ## Questionnaire answers

@@ -6,7 +6,7 @@ What's left before Nuke Math goes to App Review, as of 2026-12-28. The listing t
 
 - [ ] Privacy manifest: [PR 8](https://github.com/mrlonis/NukeMath-iOS-App/pull/8) is open and needs Matthew's review.
 - [x] Support and privacy policy pages: merged in [PR 10](https://github.com/mrlonis/NukeMath-iOS-App/pull/10).
-- [ ] Link the privacy policy and a contact option inside the app, in a separate PR once the pages are live.
+- [ ] Link the privacy policy and a contact option inside the app, in a separate PR.
       App Review Guidelines 5.1.1(i) and 1.5 ask for both in the app, and the app has neither today.
 - [ ] Optional: set `ITSAppUsesNonExemptEncryption` to `NO`, so App Store Connect skips the encryption questions.
 
@@ -25,8 +25,8 @@ Do these after the changes above are merged.
 
 Can start now:
 
-- [ ] Turn on GitHub Pages in [Settings > Pages](https://github.com/mrlonis/NukeMath-iOS-App/settings/pages)
-      with the `main` branch and the `/docs` folder.
+- [x] Turn on GitHub Pages. The [support page](https://mrlonis.github.io/NukeMath-iOS-App/) and
+      [privacy policy](https://mrlonis.github.io/NukeMath-iOS-App/privacy.html) are live.
 - [ ] Confirm the Apple Developer Program membership is active and the latest agreement is signed under Business.
       Apple won't let you add an app until it is.
 - [ ] Create the app record. This is what confirms the name "Nuke Math" is available. A web search found no app using it,
