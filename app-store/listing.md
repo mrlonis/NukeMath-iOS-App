@@ -70,8 +70,8 @@ These leave out words already in the name and subtitle. "Timer" is left out beca
 | Price | Free | |
 | What's New | None | Apple doesn't offer this field for a first version |
 | Marketing URL | Leave blank | Optional |
-| Support URL | **Needs a page** | Required. It must lead to real contact information. Text below |
-| Privacy policy URL | **Needs a page** | Required even though the app collects nothing. Text below |
+| Support URL | `https://mrlonis.github.io/NukeMath-iOS-App/` | Required. Works once [PR 10](https://github.com/mrlonis/NukeMath-iOS-App/pull/10) is merged and GitHub Pages is on |
+| Privacy policy URL | `https://mrlonis.github.io/NukeMath-iOS-App/privacy.html` | Required even though the app collects nothing. Same PR |
 | License agreement | Apple's standard EULA | The default |
 
 ## Questionnaire answers
@@ -90,7 +90,7 @@ than wellness advice, so the suggested answer is No. Apple's page doesn't mentio
 
 ## App Review information
 
-Contact name, email and phone are needed from Matthew. Leave "Sign-in required" off. Notes (limit 4,000 bytes):
+Apple also asks for a contact name, email and phone number. Enter those in App Store Connect only, because this repo is public. Leave "Sign-in required" off. Notes (limit 4,000 bytes):
 
 ```
 Nuke Math converts the cook time printed on a food package from the package's microwave wattage to the user's own. No account, sign-in or internet connection is needed.
@@ -125,56 +125,6 @@ Captions are optional overlay text. Apple says screenshots should show the app i
 | iPhone Duo | 1398 × 2034 outer, 2007 × 2853 inner | Not listed as required yet. Required from April 2027 for apps built with the iOS 27.1 SDK or later |
 
 Each set takes 1 to 10 images, PNG or JPEG, with no transparency.
-
-## Support page text
-
-```
-Nuke Math Support
-
-Nuke Math converts microwave cook times between wattages on iPhone and iPad.
-
-Questions, problems or ideas? Email [CONTACT EMAIL].
-
-Where do I find my microwave's wattage?
-Usually on a sticker inside the door or on the back.
-
-How do I change my microwave's wattage?
-Tap the wattage at the top right of the main screen.
-
-Food came out underdone. What should I do?
-Add time in short bursts and check it again. Converted times are estimates, and older microwaves can put out less power than their label says. If it happens often, try setting your microwave's wattage a little lower in Settings.
-
-Does a converted time mean my food is safe to eat?
-No. Follow the package instructions and make sure food reaches the internal temperature listed. Nuke Math is a convenience tool and does not guarantee food safety.
-```
-
-## Privacy policy text
-
-```
-Nuke Math Privacy Policy
-
-Effective [DATE]
-
-Nuke Math does not collect, share or sell any personal data. It has no accounts, ads, analytics or tracking, and it doesn't connect to the internet.
-
-What the app saves
-The app saves your microwave's wattage, the last box wattage and the last box time on your device so you don't have to enter them again. I can't see them. If you back up your device, they may be included in that backup.
-
-Keeping and deleting it
-These settings stay until you delete the app, which removes them from your device.
-
-Information from Apple
-Apple may give me app statistics and crash reports from people who chose in their device settings to share analytics with app developers. Apple's privacy policy covers that information.
-
-If you contact me
-If you email me, I use your address and message only to reply and to fix the problem. You can ask me to delete them at any time.
-
-Changes
-If this policy changes, I'll post the new version here with a new date.
-
-Contact
-Matthew Lonis, [CONTACT EMAIL]
-```
 
 ## Sources
 
