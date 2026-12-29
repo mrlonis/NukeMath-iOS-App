@@ -12,8 +12,8 @@ struct ContentView: View {
 
     @AppStorage(StorageKeys.microwaveWatts) private var myWatts: Int?
     @AppStorage(StorageKeys.boxWatts) private var boxWatts = 1100
-    @State private var minutes = 4
-    @State private var seconds = 0
+    @AppStorage(StorageKeys.boxMinutes) private var minutes = 4
+    @AppStorage(StorageKeys.boxSeconds) private var seconds = 0
     @State private var isShowingSettings = false
     @State private var isShowingWhyConvert = false
 

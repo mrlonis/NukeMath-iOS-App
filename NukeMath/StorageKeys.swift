@@ -13,4 +13,10 @@ nonisolated enum StorageKeys {
 
     /// The box wattage chip the user picked last (Int).
     static let boxWatts = "boxWatts"
+
+    /// The minutes wheel of the last box time (Int).
+    static let boxMinutes = "boxMinutes"
+
+    /// The seconds wheel of the last box time (Int, 0 to 55), not the whole time in seconds.
+    static let boxSeconds = "boxSeconds"
 }

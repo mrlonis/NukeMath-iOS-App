@@ -18,8 +18,8 @@ Nuke Math is a small iOS app that converts microwave cooking times between watta
 - App target settings: Swift 5 language mode, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, approachable concurrency.
 - Tests use **Swift Testing** (`import Testing`, `@Test`, `#expect`). Never add XCTest test cases.
 - No third-party dependencies (no SPM packages, CocoaPods or Carthage). Don't add one without the owner's explicit OK.
-- Persistence: only the user's microwave wattage and the last-selected box wattage, stored with `@AppStorage`.
-  The box time does not persist. No SwiftData, Core Data or files.
+- Persistence: only the user's microwave wattage, the last-selected box wattage and the last box time (4:00 on
+  first launch), stored with `@AppStorage`. No SwiftData, Core Data or files.
 
 ## Commands
 
