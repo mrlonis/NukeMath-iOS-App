@@ -125,8 +125,16 @@ struct NukeMathUITests {
 
         // First launch asks for the microwave's wattage. The stepper starts at 1000 W.
         let save = app.buttons["saveButton"]
+        let decrement = app.buttons["wattageStepper-Decrement"]
         try #require(save.waitForExistence(timeout: timeout), "Settings sheet should open on first launch")
-        app.buttons["wattageStepper-Decrement"].tap()
+        // On a slow CI runner, the accessibility tree can list the stepper without its buttons if it is read while
+        // the sheet is still loading. It then stays that way, so waiting doesn't help, but a relaunch does.
+        for _ in 0..<2 where !decrement.waitForExistence(timeout: 10) {
+            app.terminate()
+            app.launch()
+            try #require(save.waitForExistence(timeout: timeout), "Settings sheet should open on first launch")
+        }
+        decrement.tap()
         save.tap()
         try #require(save.waitForNonExistence(timeout: timeout), "Save should dismiss the settings sheet")
         #expect(app.buttons["wattageButton"].wait(for: \.label, toEqual: "Microwave wattage, 950 watts", timeout: timeout))
