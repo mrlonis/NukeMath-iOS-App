@@ -37,6 +37,7 @@ struct WhyConvertView: View {
                     Text("**Big jumps are less accurate.** Converting between very different wattages (like 1200W to 700W) is less reliable. Check food early and add time in short bursts.")
                     Text("**Microwaves lose power with age.** Older microwaves can put out less power than their label says. If food often comes out underdone, try setting your microwave's wattage a little lower in Settings.")
                     Text("**Starting temperature matters.** Frozen, refrigerated, and room-temperature foods heat differently. Use the box time that matches how your food starts.")
+                    Text("**Match the power level.** If the box says to cook at 50% power, set your microwave to 50% too, then use the converted time.")
                     Text("**Follow the package.** Nuke Math only adjusts the time. Always follow the package instructions and make sure food is cooked thoroughly to the internal temperature listed before eating.")
                 } header: {
                     header("Good to know", systemImage: "exclamationmark.triangle")
