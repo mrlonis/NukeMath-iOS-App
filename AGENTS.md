@@ -54,7 +54,7 @@ scripts/dev.sh sims    # Show which simulators it picks
 NukeMath.xcodeproj/project.xcproj  Xcode 27 text project file (there is no project.pbxproj)
 NukeMath.xcodeproj/xcshareddata/   Shared NukeMath scheme (tests run with Automatic Screen Capture off)
 NukeMath/                          App target: NukeMathApp.swift (@main), ContentView.swift (main screen), other views,
-                                   logic types, StorageKeys.swift, Assets.xcassets
+                                   logic types, StorageKeys.swift, PrivacyInfo.xcprivacy, Assets.xcassets
 NukeMathTests/                     Unit tests (Swift Testing), hosted in the app
 NukeMathUITests/                   UI tests (Swift Testing + XCUIAutomation)
 scripts/dev.sh                     Build and test wrapper (see Commands)
@@ -92,6 +92,9 @@ Where new code goes:
   `ObservableObject`) when a screen needs a model, and `NavigationStack` (not `NavigationView`).
 - Define each `@AppStorage` key once, in `NukeMath/StorageKeys.swift`, and use the constant everywhere.
 - Never add networking, analytics, crash reporting, tracking or any other data collection. The App Store privacy label is "Data Not Collected".
+- `NukeMath/PrivacyInfo.xcprivacy` declares the one required-reason API the app uses, UserDefaults (`CA92.1`).
+  Before using another API on [Apple's list](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api),
+  or sharing UserDefaults through an App Group, update that file and `PrivacyManifestTests.swift`.
 - Match the existing style: 4-space indentation and Xcode's default formatting. No linter or formatter is configured.
 
 ## Definition of done
