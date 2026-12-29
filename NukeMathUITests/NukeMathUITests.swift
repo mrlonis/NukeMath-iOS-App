@@ -90,6 +90,17 @@ struct NukeMathUITests {
         #expect(done.waitForNonExistence(timeout: timeout))
     }
 
+    // Doesn't tap the links, because that would leave the app and load the pages in Safari.
+    @Test func settingsShowsSupportAndPrivacyLinks() throws {
+        let app = try launchFreshAndSave950Watts()
+        defer { app.terminate() }
+
+        app.buttons["wattageButton"].tap()
+        let links = app.descendants(matching: .any)
+        #expect(links["supportLink"].firstMatch.waitForExistence(timeout: timeout))
+        #expect(links["privacyPolicyLink"].firstMatch.waitForExistence(timeout: timeout))
+    }
+
     /// Launches like a fresh install, then sets the microwave to 950 W in the first-launch sheet.
     private func launchFreshAndSave950Watts() throws -> XCUIApplication {
         let app = XCUIApplication()
