@@ -76,8 +76,8 @@ struct BoxWattageGridView: View {
             .font(.headline)
             .monospacedDigit()
             .lineLimit(1)
-            // The most that fits "1000W" in two columns on a 320-point screen at the largest text size.
-            .minimumScaleFactor(0.63)
+            // Low enough for "1000W" to fit on a 320-point screen at the largest text size, even with Bold Text on.
+            .minimumScaleFactor(0.6)
             .foregroundStyle(isSelected ? selectedTextColor : Color.primary)
             .frame(maxWidth: .infinity, minHeight: 44)
             .padding(.vertical, 6)
