@@ -62,6 +62,7 @@ app-store/                         App Store listing draft and submission checkl
 .github/workflows/xcode.yml        CI: runs scripts/dev.sh test on each push and pull request
 .github/dependabot.yml             Dependabot: daily updates to the actions the workflows use
 .github/workflows/dependabot-*.yml Approve Dependabot pull requests and merge them once CI passes
+docs/                              Support and privacy policy pages, published with GitHub Pages (plain HTML and CSS)
 ```
 
 The folders are synchronized groups: a `.swift` file created in a folder joins that folder's target automatically.
