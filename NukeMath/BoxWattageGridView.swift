@@ -13,6 +13,8 @@ struct BoxWattageGridView: View {
     @Binding var selection: Int
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
     @State private var isShowingOther = false
 
     /// Three columns, or two at accessibility text sizes so the labels stay readable.
@@ -23,6 +25,11 @@ struct BoxWattageGridView: View {
 
     /// True when the selected wattage came from Other rather than one of the chips.
     private var isOtherSelected: Bool { !options.contains(selection) }
+
+    /// Black reads best on orange, except in light mode with Increase Contrast, where the system orange is much darker.
+    private var selectedTextColor: Color {
+        colorScheme == .light && colorSchemeContrast == .increased ? .white : .black
+    }
 
     /// "Other…", or the chosen wattage once there is one: "Other: 850W".
     private var otherTitle: Text {
@@ -70,9 +77,10 @@ struct BoxWattageGridView: View {
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.7)
-            .foregroundStyle(isSelected ? Color.white : Color.primary)
+            .foregroundStyle(isSelected ? selectedTextColor : Color.primary)
             .frame(maxWidth: .infinity, minHeight: 44)
             .padding(.vertical, 6)
+            .padding(.horizontal, 10)
             .background(
                 isSelected ? Color.orange : Color(uiColor: .secondarySystemBackground),
                 in: .rect(cornerRadius: 12)

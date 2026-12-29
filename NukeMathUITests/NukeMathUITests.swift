@@ -73,6 +73,21 @@ struct NukeMathUITests {
         #expect(app.pickers["boxSeconds"].pickerWheels.firstMatch.value as? String == "30 seconds")
     }
 
+    // The time wheels are magnified at large text sizes, so check they still take touches and convert.
+    @Test func setBoxTimeAtLargestTextSize() throws {
+        let app = try launchFreshAndSave950Watts(
+            extraArguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        )
+        defer { app.terminate() }
+
+        // The wheels start below the fold at this size.
+        app.swipeUp()
+        setBoxTime(in: app, minutes: "2 minutes", seconds: "30 seconds")
+
+        // 2:30 at 1100 W is 2:54 at 950 W.
+        #expect(result(in: app).wait(for: \.label, toEqual: "Cook for 2 minutes 54 seconds", timeout: timeout))
+    }
+
     @Test func whyConvertOpensFromInfoButtonAndFootnote() throws {
         let app = try launchFreshAndSave950Watts()
         defer { app.terminate() }
@@ -102,10 +117,10 @@ struct NukeMathUITests {
     }
 
     /// Launches like a fresh install, then sets the microwave to 950 W in the first-launch sheet.
-    private func launchFreshAndSave950Watts() throws -> XCUIApplication {
+    private func launchFreshAndSave950Watts(extraArguments: [String] = []) throws -> XCUIApplication {
         let app = XCUIApplication()
         // Start with no saved wattage. NukeMathApp handles this argument.
-        app.launchArguments = ["--reset-settings"]
+        app.launchArguments = ["--reset-settings"] + extraArguments
         app.launch()
 
         // First launch asks for the microwave's wattage. The stepper starts at 1000 W.

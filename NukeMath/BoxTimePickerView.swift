@@ -15,7 +15,28 @@ struct BoxTimePickerView: View {
     @Binding var minutes: Int
     @Binding var seconds: Int
 
+    /// How much Dynamic Type enlarges text of about the wheels' size: 1 at the default text size.
+    @ScaledMetric(relativeTo: .title3) private var textScale: CGFloat = 1
+
+    /// Wheel text ignores Dynamic Type and its rows have a fixed height, so the wheels are magnified instead.
+    /// Clamped so both wheels still fit side by side on the narrowest iPhone.
+    private var wheelScale: CGFloat { min(max(textScale, 1), 1.8) }
+
+    /// The height on screen. It grows less than the text, showing fewer rows, to leave room to scroll the page.
+    private var height: CGFloat { 216 + (wheelScale - 1) * 80 }
+
     var body: some View {
+        GeometryReader { proxy in
+            wheels
+                .frame(width: proxy.size.width / wheelScale, height: height / wheelScale)
+                .scaleEffect(wheelScale, anchor: .topLeading)
+        }
+        .frame(height: height)
+        .sensoryFeedback(.selection, trigger: minutes)
+        .sensoryFeedback(.selection, trigger: seconds)
+    }
+
+    private var wheels: some View {
         HStack(spacing: 0) {
             Picker("Minutes", selection: $minutes) {
                 ForEach(Self.minuteOptions, id: \.self) { minute in
@@ -43,8 +64,6 @@ struct BoxTimePickerView: View {
             .clipped()
             .accessibilityIdentifier("boxSeconds")
         }
-        .sensoryFeedback(.selection, trigger: minutes)
-        .sensoryFeedback(.selection, trigger: seconds)
     }
 }
 
@@ -53,4 +72,12 @@ struct BoxTimePickerView: View {
     @Previewable @State var seconds = 0
     BoxTimePickerView(minutes: $minutes, seconds: $seconds)
         .padding()
+}
+
+#Preview("Largest text") {
+    @Previewable @State var minutes = 59
+    @Previewable @State var seconds = 55
+    BoxTimePickerView(minutes: $minutes, seconds: $seconds)
+        .padding()
+        .dynamicTypeSize(.accessibility5)
 }
