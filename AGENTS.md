@@ -61,7 +61,8 @@ scripts/dev.sh                     Build and test wrapper (see Commands)
 .github/workflows/xcode.yml        CI: runs scripts/dev.sh test on each push and pull request
 .github/dependabot.yml             Dependabot: daily updates to the actions the workflows use
 .github/workflows/dependabot-*.yml Approve Dependabot pull requests and merge them once CI passes
-docs/                              Support and privacy policy pages, published with GitHub Pages (plain HTML and CSS)
+docs/                              Support and privacy policy pages, published with GitHub Pages (plain HTML and CSS).
+                                   SettingsView links to them, so moving a page breaks released versions of the app
 ```
 
 The folders are synchronized groups: a `.swift` file created in a folder joins that folder's target automatically.

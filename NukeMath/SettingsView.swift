@@ -7,9 +7,14 @@
 
 import SwiftUI
 
-/// Sheet for setting the user's microwave wattage. Nothing is saved until they tap Save.
+/// Sheet for setting the user's microwave wattage, with links to support and the privacy policy.
+/// The wattage isn't saved until they tap Save.
 struct SettingsView: View {
     private static let defaultWatts = 1000
+
+    // The pages in docs/, published with GitHub Pages.
+    private static let supportURL = URL(string: "https://mrlonis.github.io/NukeMath-iOS-App/")!
+    private static let privacyPolicyURL = URL(string: "https://mrlonis.github.io/NukeMath-iOS-App/privacy.html")!
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -26,6 +31,14 @@ struct SettingsView: View {
                     Text("Your microwave")
                 } footer: {
                     Text("Usually on a sticker inside the door or on the back.")
+                }
+
+                // These open in the browser, so the app itself never uses the network.
+                Section {
+                    Link("Contact Support", destination: Self.supportURL)
+                        .accessibilityIdentifier("supportLink")
+                    Link("Privacy Policy", destination: Self.privacyPolicyURL)
+                        .accessibilityIdentifier("privacyPolicyLink")
                 }
             }
             .navigationTitle("Settings")
