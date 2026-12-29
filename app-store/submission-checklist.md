@@ -4,10 +4,10 @@ What's left before Nuke Math goes to App Review, as of 2026-12-28. The listing t
 
 ## Claude can do
 
-- [ ] Privacy manifest: [PR 8](https://github.com/mrlonis/NukeMath-iOS-App/pull/8) is open and needs Matthew's review.
+- [x] Privacy manifest: merged in [PR 8](https://github.com/mrlonis/NukeMath-iOS-App/pull/8).
 - [x] Support and privacy policy pages: merged in [PR 10](https://github.com/mrlonis/NukeMath-iOS-App/pull/10).
-- [ ] Link the privacy policy and a contact option inside the app, in a separate PR.
-      App Review Guidelines 5.1.1(i) and 1.5 ask for both in the app, and the app has neither today.
+- [ ] Link the privacy policy and support page inside the app: [PR 12](https://github.com/mrlonis/NukeMath-iOS-App/pull/12) is open and needs Matthew's review.
+      App Review Guidelines 5.1.1(i) and 1.5 ask for both in the app.
 - [ ] Optional: set `ITSAppUsesNonExemptEncryption` to `NO`, so App Store Connect skips the encryption questions.
 
 ## Needs Matthew's Mac
@@ -15,10 +15,10 @@ What's left before Nuke Math goes to App Review, as of 2026-12-28. The listing t
 Do these after the changes above are merged.
 
 - [ ] Run `scripts/dev.sh test` with an iOS 18 simulator installed. CI skips iOS 18, so there's no iOS 18 run on record
-      for PR 6 (power-level tip) or PR 7 (last box time).
+      for PR 6 (power-level tip) or PR 7 (last box time). PR 12 changes the UI too.
 - [ ] Try the app on an iPad, with VoiceOver, and at the largest text size. The listing mentions all three.
 - [ ] Take the screenshots listed in listing.md: two iPhone sizes and the 13-inch iPad.
-- [ ] Archive version 1.0 (build 1) in Xcode 27.3 and upload it. That meets Apple's current minimum of Xcode 26.
+- [ ] Archive version 1.0.0 (build 1) in Xcode 27.3 and upload it. That meets Apple's current minimum of Xcode 26.
 - [ ] Install the uploaded build from TestFlight on a real iPhone and check it once.
 
 ## Needs Matthew's Apple account
