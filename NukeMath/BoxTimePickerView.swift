@@ -15,21 +15,31 @@ struct BoxTimePickerView: View {
     @Binding var minutes: Int
     @Binding var seconds: Int
 
-    /// How much Dynamic Type enlarges text of about the wheels' size: 1 at the default text size.
-    @ScaledMetric(relativeTo: .title3) private var textScale: CGFloat = 1
+    /// The narrowest a wheel can be, before it is magnified, without cutting off "59 min".
+    private static let minimumWheelWidth: CGFloat = 95
 
-    /// Wheel text ignores Dynamic Type and its rows have a fixed height, so the wheels are magnified instead.
-    /// Clamped so both wheels still fit side by side on the narrowest iPhone.
-    private var wheelScale: CGFloat { min(max(textScale, 1), 1.8) }
+    /// 100 at the default text size, growing with Dynamic Type like text of about the wheels' size.
+    /// Scaled values are rounded to whole pixels, so a base of 1 would grow in big jumps.
+    @ScaledMetric(relativeTo: .title3) private var textPercent: CGFloat = 100
+
+    /// How much to enlarge the wheels for the text size, before allowing for the width.
+    private var textScale: CGFloat { min(max(textPercent / 100, 1), 1.8) }
 
     /// The height on screen. It grows less than the text, showing fewer rows, to leave room to scroll the page.
-    private var height: CGFloat { 216 + (wheelScale - 1) * 80 }
+    private var height: CGFloat { 216 + (textScale - 1) * 80 }
+
+    /// Wheel text ignores Dynamic Type and its rows have a fixed height, so the wheels are magnified instead.
+    /// Limited on narrow screens so the text still fits with both wheels side by side.
+    private func wheelScale(forWidth width: CGFloat) -> CGFloat {
+        max(1, min(textScale, width / 2 / Self.minimumWheelWidth))
+    }
 
     var body: some View {
         GeometryReader { proxy in
+            let scale = wheelScale(forWidth: proxy.size.width)
             wheels
-                .frame(width: proxy.size.width / wheelScale, height: height / wheelScale)
-                .scaleEffect(wheelScale, anchor: .topLeading)
+                .frame(width: proxy.size.width / scale, height: height / scale)
+                .scaleEffect(scale, anchor: .topLeading)
         }
         .frame(height: height)
         .sensoryFeedback(.selection, trigger: minutes)
