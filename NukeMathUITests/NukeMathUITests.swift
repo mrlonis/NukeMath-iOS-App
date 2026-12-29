@@ -73,6 +73,21 @@ struct NukeMathUITests {
         #expect(app.pickers["boxSeconds"].pickerWheels.firstMatch.value as? String == "30 seconds")
     }
 
+    // The time wheels are magnified at large text sizes, so check they still take touches and convert.
+    @Test func setBoxTimeAtLargestTextSize() throws {
+        let app = try launchFreshAndSave950Watts(
+            extraArguments: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        )
+        defer { app.terminate() }
+
+        // The wheels start below the fold at this size.
+        app.swipeUp()
+        setBoxTime(in: app, minutes: "2 minutes", seconds: "30 seconds")
+
+        // 2:30 at 1100 W is 2:54 at 950 W.
+        #expect(result(in: app).wait(for: \.label, toEqual: "Cook for 2 minutes 54 seconds", timeout: timeout))
+    }
+
     @Test func whyConvertOpensFromInfoButtonAndFootnote() throws {
         let app = try launchFreshAndSave950Watts()
         defer { app.terminate() }
@@ -102,16 +117,24 @@ struct NukeMathUITests {
     }
 
     /// Launches like a fresh install, then sets the microwave to 950 W in the first-launch sheet.
-    private func launchFreshAndSave950Watts() throws -> XCUIApplication {
+    private func launchFreshAndSave950Watts(extraArguments: [String] = []) throws -> XCUIApplication {
         let app = XCUIApplication()
         // Start with no saved wattage. NukeMathApp handles this argument.
-        app.launchArguments = ["--reset-settings"]
+        app.launchArguments = ["--reset-settings"] + extraArguments
         app.launch()
 
         // First launch asks for the microwave's wattage. The stepper starts at 1000 W.
         let save = app.buttons["saveButton"]
+        let decrement = app.buttons["wattageStepper-Decrement"]
         try #require(save.waitForExistence(timeout: timeout), "Settings sheet should open on first launch")
-        app.buttons["wattageStepper-Decrement"].tap()
+        // On a slow CI runner, the accessibility tree can list the stepper without its buttons if it is read while
+        // the sheet is still loading. It then stays that way, so waiting doesn't help, but a relaunch does.
+        for _ in 0..<2 where !decrement.waitForExistence(timeout: 10) {
+            app.terminate()
+            app.launch()
+            try #require(save.waitForExistence(timeout: timeout), "Settings sheet should open on first launch")
+        }
+        decrement.tap()
         save.tap()
         try #require(save.waitForNonExistence(timeout: timeout), "Save should dismiss the settings sheet")
         #expect(app.buttons["wattageButton"].wait(for: \.label, toEqual: "Microwave wattage, 950 watts", timeout: timeout))
